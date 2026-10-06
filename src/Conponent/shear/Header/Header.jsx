@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AiFillProject } from 'react-icons/ai'
-import { FaDownload } from 'react-icons/fa'
+import { FaDownload, FaGraduationCap } from 'react-icons/fa'
 import { IoMdContact, IoMdHome, IoMdInformationCircle } from 'react-icons/io'
 import { IoSettingsSharp } from 'react-icons/io5'
 
@@ -53,7 +53,7 @@ function Header() {
                         <li className='hover:text-[#ed2519]'><a href='#hero'><IoMdHome />Home</a></li>
                         <li className='hover:text-[#ed2519]'><a href='#service'><IoSettingsSharp />Service</a></li>
                         <li className='hover:text-[#ed2519]'><a href='#about'><IoMdInformationCircle />About me</a></li>
-                        <li className='hover:text-[#ed2519]'><a href='#education'>Education</a></li>
+                        <li className='hover:text-[#ed2519]'><a href='#education'><FaGraduationCap />Education</a></li>
                         <li className='hover:text-[#ed2519]'><a href='#portfolio'><AiFillProject />Portfolio</a></li>
                         <li className='hover:text-[#ed2519]'><a href='#contact'><IoMdContact/>Contact me</a></li>
                     </ul>

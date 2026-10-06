@@ -74,16 +74,18 @@ function Hero() {
           />
           <div className="relative z-10 w-full max-w-[1200px] flex justify-between items-center gap-10 px-5 max-xl:pt-8 max-lg:flex-col mx-lg:px-0 max-lg:pt-20">
             <div className="w-100% max-w-xl">
-              <p className="text-xl font-semibold">Hi I'm</p>
+              <p className="text-xl font-semibold">Hi, I'm</p>
               <h1 className="text-6xl font-bold mt-2">
                 <span className="text-[#ED2519]">Kausar</span> Mia
               </h1>
               <h3 className="text-3xl font-semibold my-6">
                 <Typewriter
                   words={[
-                    "Frontend Developer",
-                    "Mern-stack Developer",
-                    "CMS Developer",
+                    "Web Developer",
+                    "React Developer",
+                    "Next.js Developer",
+                    "JavaScript Developer",
+                    "CMS & No-Code Developer",
                   ]}
                   loop={true}
                   cursor
@@ -95,10 +97,10 @@ function Hero() {
               </h3>
 
               <p className="mb-6 text-lg">
-                I am a passionate Frontend Developer with expertise in React.js, Tailwind CSS, and modern web technologies. I create interactive, responsive, and user-friendly web applications that deliver exceptional user experiences.
+                I build responsive, modern, and user-focused websites and web applications using JavaScript, React, Next.js, and modern frontend technologies.
               </p>
               <p className="mb-6 text-lg">
-                I am dedicated to continuous learning and staying up-to-date with the latest trends in web development. My goal is to build modern and impactful web applications that make a difference.
+                I work on real client projects, CMS and no-code platforms, API integrations, and user-friendly interfaces with a strong focus on performance, usability, and business impact.
               </p>
               <div className="social-links flex gap-4 my-4 text-base-content">
                 <a
@@ -131,13 +133,13 @@ function Hero() {
               </div>
               <div className="hero-actions flex gap-4 z-10">
                 <a
-                  href="#contact"
+                  href="#portfolio"
                   className="btn bg-[#ED2519] border-none text-white hover:bg-white hover:text-black z-10"
                 >
-                  Hire Me
+                  View My Work
                 </a>
                 <a
-                  href="public/CV/Kausar_mia_new_CV.pdf"
+                  href="/CV/Kausar%20Mia%20Updated%20CV%2006-10-26.pdf"
                   download
                   className="btn text-white bg-transparent border border-white hover:bg-[#ED2519] z-10"
                 >
