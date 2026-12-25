@@ -24,6 +24,8 @@ export default function ContactUs() {
           _subject: "New portfolio contact message",
           _template: "table",
           _captcha: "false",
+          _honey: form._honey.value,
+          _blacklist: "mailinator.com,tempmail.com,10minutemail.com,guerrillamail.com",
         }),
       });
       if (!res.ok) throw new Error("send failed");
@@ -87,6 +89,8 @@ export default function ContactUs() {
           onSubmit={handleSubmit}
           className="contact-form rounded-xl border border-base-content/10 bg-base-100 p-5 shadow-xl sm:p-6"
         >
+          {/* Honeypot: hidden from people, bots fill it and FormSubmit drops the mail */}
+          <input name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div className="grid gap-4 sm:grid-cols-2">
             <input name="name" type="text" required placeholder="Your name" className="input input-bordered w-full" />
             <input name="email" type="email" required placeholder="Your email" className="input input-bordered w-full" />
