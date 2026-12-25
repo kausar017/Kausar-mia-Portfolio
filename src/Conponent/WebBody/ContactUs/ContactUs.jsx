@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,6 +7,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactUs() {
   const sectionRef = useRef(null);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/mdkousarmia71@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name.value,
+          email: form.email.value,
+          message: form.message.value,
+          _subject: "New portfolio contact message",
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
+  }
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -58,24 +84,24 @@ export default function ContactUs() {
         </div>
 
         <form
-          action="https://formsubmit.co/mdkousarmia71@gmail.com"
-          method="POST"
+          onSubmit={handleSubmit}
           className="contact-form rounded-xl border border-base-content/10 bg-base-100 p-5 shadow-xl sm:p-6"
         >
-          <input type="text" name="_honey" className="hidden" tabIndex="-1" autoComplete="off" />
-          <input type="hidden" name="_subject" value="New portfolio contact message" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://kausarmia.web.app/#contact" />
           <div className="grid gap-4 sm:grid-cols-2">
             <input name="name" type="text" required placeholder="Your name" className="input input-bordered w-full" />
             <input name="email" type="email" required placeholder="Your email" className="input input-bordered w-full" />
           </div>
           <textarea name="message" required placeholder="Tell me about your project" className="textarea textarea-bordered mt-4 min-h-36 w-full" />
-          <button type="submit" className="btn mt-4 w-full border-none bg-[#ed2519] text-white hover:bg-[#c91d14] sm:w-auto">
+          <button type="submit" disabled={status === "sending"} className="btn mt-4 w-full border-none bg-[#ed2519] text-white hover:bg-[#c91d14] disabled:opacity-60 sm:w-auto">
             <Send size={17} />
-            Send Message
+            {status === "sending" ? "Sending..." : "Send Message"}
           </button>
+          {status === "sent" && (
+            <p className="mt-3 text-sm font-medium text-green-600">Message sent successfully. I will get back to you soon.</p>
+          )}
+          {status === "error" && (
+            <p className="mt-3 text-sm font-medium text-red-600">Something went wrong. Please email me directly at mdkousarmia71@gmail.com.</p>
+          )}
         </form>
       </div>
     </section>
